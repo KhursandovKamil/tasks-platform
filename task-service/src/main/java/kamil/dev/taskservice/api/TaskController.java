@@ -1,0 +1,82 @@
+package kamil.dev.taskservice.api;
+
+import java.util.List;
+
+import org.springframework.web.bind.annotation.DeleteMapping;
+import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PathVariable;
+import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.PutMapping;
+import org.springframework.web.bind.annotation.RequestBody;
+import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RestController;
+
+import jakarta.validation.Valid;
+import kamil.dev.common.http.task.TaskCreateDTO;
+import kamil.dev.common.http.task.TaskDTO;
+import kamil.dev.common.http.task.TaskUpdateDTO;
+import kamil.dev.taskservice.domain.TaskService;
+import lombok.RequiredArgsConstructor;
+import lombok.extern.slf4j.Slf4j;
+
+/**
+ * TasksController
+ */
+@Slf4j
+@RequiredArgsConstructor
+@RestController
+@RequestMapping("/tasks")
+public class TaskController {
+    private final TaskService service;
+
+    @PostMapping
+    public TaskDTO createTask(@RequestBody @Valid TaskCreateDTO request) {
+        log.info("createTask", request);
+
+        var task = this.service.createTask(request);
+
+        return task;
+    }
+
+    @GetMapping("/{id}")
+    public TaskDTO findTask(@PathVariable(name = "id") Long taskId) {
+        log.info("findTask", taskId);
+
+        var task = this.service.findTaskById(taskId);
+
+        return task;
+    }
+
+    @GetMapping
+    public List<TaskDTO> findTasks() {
+        log.info("findTasks");
+
+        var tasks = this.service.findTasks();
+
+        return tasks;
+    }
+
+    @PutMapping("/{id}")
+    public TaskDTO updateTask(@RequestBody @Valid TaskUpdateDTO request) {
+        log.info("updateTask", request);
+
+        var task = this.service.updateTask(request);
+
+        return task;
+    }
+
+    @DeleteMapping("/{id}")
+    public void deleteTask(@PathVariable(name = "id") Long taskId) {
+        log.info("deleteTask", taskId);
+
+        this.service.deleteTask(taskId);
+    }
+
+    @PostMapping("/{id}/complete")
+    public void setAsCompleted(
+            @PathVariable(name = "id") Long taskId) {
+        log.info("setAsCompleted", taskId);
+
+        this.service.setAsCompleted(taskId);
+    }
+}

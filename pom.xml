@@ -1,0 +1,160 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd">
+  <modelVersion>4.0.0</modelVersion>
+
+  <parent>
+    <groupId>org.springframework.boot</groupId>
+    <artifactId>spring-boot-starter-parent</artifactId>
+    <version>4.1.2</version>
+    <relativePath/>
+  </parent>
+
+  <groupId>kamil.dev</groupId>
+  <artifactId>tasks-platform</artifactId>
+  <version>${revision}</version>
+  <packaging>pom</packaging>
+  <name>tasks-platform</name>
+
+  <properties>
+    <revision>0.0.1</revision>
+    <java.version>27</java.version>
+    <mapstruct.version>1.6.3</mapstruct.version>
+    <lombok-mapstruct-binding.version>0.2.0</lombok-mapstruct-binding.version>
+
+    <!-- spring-boot:run is skipped by default in this POM and every module that doesn't
+         override it (e.g. common). Each runnable service re-enables it by setting
+         <spring-boot.run.skip>false</spring-boot.run.skip> in its own pom.xml. -->
+    <spring-boot.run.skip>true</spring-boot.run.skip>
+  </properties>
+
+  <url/>
+  <licenses>
+    <license/>
+  </licenses>
+  <developers>
+    <developer/>
+  </developers>
+  <scm>
+    <connection/>
+    <developerConnection/>
+    <tag/>
+    <url/>
+  </scm>
+
+  <dependencies>
+    <dependency>
+      <groupId>org.projectlombok</groupId>
+      <artifactId>lombok</artifactId>
+      <scope>provided</scope>
+    </dependency>
+
+    <dependency>
+      <groupId>org.springframework.boot</groupId>
+      <artifactId>spring-boot-starter</artifactId>
+    </dependency>
+
+    <dependency>
+      <groupId>org.springframework.boot</groupId>
+      <artifactId>spring-boot-starter-test</artifactId>
+      <scope>test</scope>
+    </dependency>
+  </dependencies>
+
+  <build>
+    <defaultGoal>install</defaultGoal>
+    <pluginManagement>
+      <plugins>
+        <plugin>
+          <groupId>org.apache.maven.plugins</groupId>
+          <artifactId>maven-compiler-plugin</artifactId>
+          <configuration>
+            <annotationProcessorPaths>
+              <path>
+                <groupId>org.projectlombok</groupId>
+                <artifactId>lombok</artifactId>
+                <version>${lombok.version}</version>
+              </path>
+            </annotationProcessorPaths>
+          </configuration>
+        </plugin>
+
+        <plugin>
+          <groupId>org.springframework.boot</groupId>
+          <artifactId>spring-boot-maven-plugin</artifactId>
+        </plugin>
+      </plugins>
+    </pluginManagement>
+  </build>
+
+  <profiles>
+    <!-- Default: plain "mvn" / "mvn clean install" builds every module.
+         activeByDefault switches itself off as soon as another profile is passed with -P. -->
+    <profile>
+      <id>all</id>
+      <activation>
+        <activeByDefault>true</activeByDefault>
+      </activation>
+      <modules>
+        <module>common</module>
+        <module>task-service</module>
+        <module>auth-service</module>
+        <module>notification-service</module>
+      </modules>
+    </profile>
+
+    <!-- mvn -P common : compile common only. -->
+    <profile>
+      <id>common</id>
+      <modules>
+        <module>common</module>
+      </modules>
+      <build>
+        <defaultGoal>compile</defaultGoal>
+      </build>
+    </profile>
+
+    <!-- Service profiles: mvn -P<service> builds common + the service, then starts the service.
+         The default goal is "clean spring-boot:run":
+           - spring-boot:run compiles by itself, so there is no separate "compile" goal;
+           - "clean" avoids stale MapStruct output in target/ (a non-clean run once left
+             OrderEntityMapperImpl out of sync and broke bean wiring).
+         Only modules with spring-boot.run.skip=false actually start. -->
+
+    <!-- mvn -P task-service -->
+    <profile>
+      <id>task-service</id>
+      <modules>
+        <module>common</module>
+        <module>task-service</module>
+      </modules>
+      <build>
+        <defaultGoal>clean spring-boot:run</defaultGoal>
+      </build>
+    </profile>
+
+    <!-- mvn -P auth-service -->
+    <profile>
+      <id>auth-service</id>
+      <modules>
+        <module>common</module>
+        <module>auth-service</module>
+      </modules>
+      <build>
+        <defaultGoal>clean spring-boot:run</defaultGoal>
+      </build>
+    </profile>
+
+    <!-- mvn -P notification-service -->
+    <profile>
+      <id>notification-service</id>
+      <modules>
+        <module>common</module>
+        <module>notification-service</module>
+      </modules>
+      <build>
+        <defaultGoal>clean spring-boot:run</defaultGoal>
+      </build>
+    </profile>
+  </profiles>
+</project>
