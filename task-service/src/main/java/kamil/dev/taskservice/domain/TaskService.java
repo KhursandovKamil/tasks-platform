@@ -1,5 +1,6 @@
 package kamil.dev.taskservice.domain;
 
+import java.time.LocalDateTime;
 import java.util.List;
 
 import org.springframework.stereotype.Service;
@@ -29,7 +30,12 @@ public class TaskService {
 
         var entity = this.mapper.toEntity(request);
 
-        entity.setIsCompleted(false);
+        entity.setCompleted(false);
+
+        var now = LocalDateTime.now();
+
+        entity.setInsertedOn(now);
+        entity.setUpdatedOn(now);
 
         var savedEntity = this.repository.save(entity);
         var task = this.mapper.toDTO(savedEntity);
@@ -59,10 +65,12 @@ public class TaskService {
         var entity = this.findEntityById(request.id());
 
         entity.setName(request.name());
+        entity.setDescription(request.description());
+        entity.setUpdatedOn(LocalDateTime.now());
 
-        this.repository.save(entity);
+        var savedEntity = this.repository.save(entity);
 
-        var task = this.mapper.toDTO(entity);
+        var task = this.mapper.toDTO(savedEntity);
 
         return task;
     }
@@ -75,19 +83,26 @@ public class TaskService {
         this.repository.deleteById(taskId);
     }
 
-    public void setAsCompleted(Long taskId) {
+    public TaskDTO setAsCompleted(Long taskId) {
         log.info("setAsCompleted", taskId);
 
         var entity = this.findEntityById(taskId);
 
-        if (entity.getIsCompleted()) {
+        if (entity.getCompleted()) {
             log.info("setAsCompleted -> already completed", taskId);
-            return;
+
+            var task = this.mapper.toDTO(entity);
+
+            return task;
         }
 
-        entity.setIsCompleted(true);
+        entity.setCompleted(true);
+        entity.setUpdatedOn(LocalDateTime.now());
 
-        this.repository.save(entity);
+        var savedEntity = this.repository.save(entity);
+        var task = this.mapper.toDTO(savedEntity);
+
+        return task;
     }
 
     private TaskEntity findEntityById(Long taskId) {

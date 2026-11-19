@@ -4,15 +4,14 @@ import java.time.LocalDateTime;
 
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
-import jakarta.persistence.GeneratedValue;
-import jakarta.persistence.GenerationType;
-import jakarta.persistence.Id;
 import jakarta.persistence.Table;
+
+import kamil.dev.common.db.BaseEntity;
 import lombok.AllArgsConstructor;
-import lombok.Builder;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.Setter;
+import lombok.SuperBuilder;
 
 /**
  * TaskEntity
@@ -21,17 +20,16 @@ import lombok.Setter;
 @Setter
 @AllArgsConstructor
 @NoArgsConstructor
+@SuperBuilder
 @Entity
 @Table(name = "tasks")
-@Builder
-public class TaskEntity {
-    @Id
-    @GeneratedValue(strategy = GenerationType.SEQUENCE)
-    @Column(name = "id", nullable = false)
-    private Long id;
+public class TaskEntity extends BaseEntity {
 
     @Column(name = "name", nullable = false, updatable = true)
     private String name;
+
+    @Column(name = "description", nullable = true, updatable = true, columnDefinition = "TEXT")
+    private String description;
 
     @Column(name = "start_date", nullable = false, updatable = false)
     private LocalDateTime startDate;
@@ -40,7 +38,7 @@ public class TaskEntity {
     private LocalDateTime endDate;
 
     @Column(name = "is_completed", nullable = false, updatable = true)
-    private Boolean isCompleted;
+    private Boolean completed;
 
     // private UserEntity assignee;
 }

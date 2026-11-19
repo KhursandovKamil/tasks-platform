@@ -8,7 +8,10 @@ import java.time.LocalDateTime;
 public record TaskDTO(
         Long id,
         String name,
+        String description,
         LocalDateTime startDate,
         LocalDateTime endDate,
-        Boolean isCompleted) {
+        Boolean completed,
+        LocalDateTime insertedOn,
+        LocalDateTime updatedOn) {
 }

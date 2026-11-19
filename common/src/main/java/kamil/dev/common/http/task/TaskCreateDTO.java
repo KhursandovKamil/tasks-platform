@@ -10,6 +10,7 @@ import jakarta.validation.constraints.NotNull;
  */
 public record TaskCreateDTO(
         @NotNull @NotEmpty String name,
+        String description,
         @NotNull LocalDateTime startDate,
         @NotNull LocalDateTime endDate) {
 }

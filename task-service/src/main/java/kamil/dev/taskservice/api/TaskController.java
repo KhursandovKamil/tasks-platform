@@ -73,10 +73,12 @@ public class TaskController {
     }
 
     @PostMapping("/{id}/complete")
-    public void setAsCompleted(
+    public TaskDTO setAsCompleted(
             @PathVariable(name = "id") Long taskId) {
         log.info("setAsCompleted", taskId);
 
-        this.service.setAsCompleted(taskId);
+        var task = this.service.setAsCompleted(taskId);
+
+        return task;
     }
 }
