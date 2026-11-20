@@ -97,6 +97,7 @@
       </activation>
       <modules>
         <module>common</module>
+        <module>api-gateway</module>
         <module>task-service</module>
         <module>auth-service</module>
         <module>notification-service</module>
@@ -120,6 +121,17 @@
            - "clean" avoids stale MapStruct output in target/ (a non-clean run once left
              OrderEntityMapperImpl out of sync and broke bean wiring).
          Only modules with spring-boot.run.skip=false actually start. -->
+
+    <!-- mvn -P api-gateway -->
+    <profile>
+      <id>api-gateway</id>
+      <modules>
+        <module>api-gateway</module>
+      </modules>
+      <build>
+        <defaultGoal>clean spring-boot:run</defaultGoal>
+      </build>
+    </profile>
 
     <!-- mvn -P task-service -->
     <profile>

@@ -66,10 +66,12 @@ public class TaskController {
     }
 
     @DeleteMapping("/{id}")
-    public void deleteTask(@PathVariable(name = "id") Long taskId) {
+    public TaskDeleteDTO deleteTask(@PathVariable(name = "id") Long taskId) {
         log.info("deleteTask", taskId);
 
         this.service.deleteTask(taskId);
+
+        return new TaskDeleteDTO(taskId);
     }
 
     @PostMapping("/{id}/complete")
