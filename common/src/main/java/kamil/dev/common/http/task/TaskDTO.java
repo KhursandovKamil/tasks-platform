@@ -2,9 +2,13 @@ package kamil.dev.common.http.task;
 
 import java.time.LocalDateTime;
 
+import kamil.dev.common.http.user.UserDTO;
+import lombok.Builder;
+
 /**
  * TaskDTO
  */
+@Builder
 public record TaskDTO(
         Long id,
         String name,
@@ -13,5 +17,6 @@ public record TaskDTO(
         LocalDateTime endDate,
         Boolean completed,
         LocalDateTime insertedOn,
-        LocalDateTime updatedOn) {
+        LocalDateTime updatedOn,
+        UserDTO assignee) {
 }

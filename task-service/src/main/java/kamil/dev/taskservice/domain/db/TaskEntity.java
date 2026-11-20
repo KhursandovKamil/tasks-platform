@@ -40,5 +40,6 @@ public class TaskEntity extends BaseEntity {
     @Column(name = "is_completed", nullable = false, updatable = true)
     private Boolean completed;
 
-    // private UserEntity assignee;
+    @Column(name = "assignee_id", nullable = true, updatable = true)
+    private Long assigneeId;
 }

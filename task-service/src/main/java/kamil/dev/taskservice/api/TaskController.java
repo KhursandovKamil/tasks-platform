@@ -74,6 +74,17 @@ public class TaskController {
         return new TaskDeleteDTO(taskId);
     }
 
+    @PostMapping("/{taskId}/assign-user/{userId}")
+    public TaskDTO assignUser(
+            @PathVariable(name = "taskId") Long taskId,
+            @PathVariable(name = "userId") Long userId) {
+        log.info("assignUser", taskId, userId);
+
+        var task = this.service.assignUser(taskId, userId);
+
+        return task;
+    }
+
     @PostMapping("/{id}/complete")
     public TaskDTO setAsCompleted(
             @PathVariable(name = "id") Long taskId) {

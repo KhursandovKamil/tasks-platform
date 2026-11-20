@@ -9,5 +9,6 @@ import jakarta.validation.constraints.NotNull;
 public record TaskUpdateDTO(
         @NotNull Long id,
         String description,
-        @NotNull @NotEmpty String name) {
+        @NotNull @NotEmpty String name,
+        Long assigneeId) {
 }

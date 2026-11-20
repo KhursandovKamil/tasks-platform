@@ -60,6 +60,13 @@ public class UserService {
         return user;
     }
 
+    public UserDTO findUserDtoById(Long userId) {
+        var entity = this.findEntityById(userId);
+        var user = this.mapper.toDTO(entity);
+
+        return user;
+    }
+
     public List<UserDTO> findUsers() {
         log.info("findUsers");
 

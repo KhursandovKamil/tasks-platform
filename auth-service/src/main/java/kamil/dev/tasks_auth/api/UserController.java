@@ -42,8 +42,15 @@ public class UserController {
     }
 
     @GetMapping("/{id}")
-    public UserWithContactInfoDTO findUser(@PathVariable(name = "id") Long userId) {
+    public UserDTO findUser(@PathVariable(name = "id") Long userId) {
         log.info("findUser", userId);
+
+        return this.service.findUserDtoById(userId);
+    }
+
+    @GetMapping("/{id}/details")
+    public UserWithContactInfoDTO findUserDetails(@PathVariable(name = "id") Long userId) {
+        log.info("findUserDetails", userId);
 
         var user = this.service.findUserById(userId);
 
