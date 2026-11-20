@@ -59,11 +59,13 @@ public class UserController {
 
     @GetMapping
     public List<UserDTO> findUsers(@RequestParam(name = "ids", required = false) List<Long> ids) {
-        log.info("findUsers", ids);
-
         if (ids != null && !ids.isEmpty()) {
+            log.info("findUsersByIds", ids);
+
             return this.service.findUsersByIds(ids);
         }
+
+        log.info("findUsers");
 
         return this.service.findUsers();
     }

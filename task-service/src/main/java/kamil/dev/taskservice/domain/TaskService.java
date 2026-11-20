@@ -2,13 +2,18 @@ package kamil.dev.taskservice.domain;
 
 import java.time.LocalDateTime;
 import java.util.List;
+import java.util.Map;
+import java.util.stream.Collectors;
+import java.util.stream.IntStream;
 
 import org.springframework.stereotype.Service;
 
 import jakarta.persistence.EntityNotFoundException;
+import kamil.dev.common.api.UserClient;
 import kamil.dev.common.http.task.TaskCreateDTO;
 import kamil.dev.common.http.task.TaskUpdateDTO;
 import kamil.dev.common.http.task.TaskDTO;
+import kamil.dev.common.http.user.UserDTO;
 import kamil.dev.taskservice.domain.db.TaskEntity;
 import kamil.dev.taskservice.domain.db.TaskEntityMapper;
 import kamil.dev.taskservice.domain.db.TaskRepository;
@@ -59,7 +64,7 @@ public class TaskService {
         var assignee = this.userClient.findUserById(userId)
                 .orElseThrow(() -> new EntityNotFoundException("User not found: " + userId));
 
-        entity.setAssigneeId(userId);
+        entity.setAssigneeId(assignee.id());
         entity.setUpdatedOn(LocalDateTime.now());
 
         var savedEntity = this.repository.save(entity);
@@ -75,7 +80,16 @@ public class TaskService {
         var entities = this.repository.findAll();
         var tasks = this.mapper.toDTOs(entities);
 
-        return tasks;
+        var userIds = entities.stream()
+                .map(TaskEntity::getAssigneeId)
+                .filter(java.util.Objects::nonNull)
+                .distinct()
+                .toList();
+        var usersById = this.userClient.findUsersByIds(userIds);
+
+        return IntStream.range(0, tasks.size())
+                .mapToObj(i -> this.attachAssignee(entities.get(i), tasks.get(i), usersById))
+                .toList();
     }
 
     public TaskDTO updateTask(TaskUpdateDTO request) {
@@ -142,6 +156,30 @@ public class TaskService {
         }
 
         var assignee = this.userClient.findUserById(entity.getAssigneeId()).orElse(null);
+
+        return TaskDTO.builder()
+                .id(task.id())
+                .name(task.name())
+                .description(task.description())
+                .startDate(task.startDate())
+                .endDate(task.endDate())
+                .completed(task.completed())
+                .insertedOn(task.insertedOn())
+                .updatedOn(task.updatedOn())
+                .assignee(assignee)
+                .build();
+    }
+
+    /**
+     * Attaches the assignee user to the task DTO using a pre-fetched map of
+     * users keyed by id (used for batch loading in findTasks).
+     */
+    private TaskDTO attachAssignee(TaskEntity entity, TaskDTO task, Map<Long, UserDTO> usersById) {
+        if (entity.getAssigneeId() == null) {
+            return task;
+        }
+
+        var assignee = usersById.get(entity.getAssigneeId());
 
         return TaskDTO.builder()
                 .id(task.id())
