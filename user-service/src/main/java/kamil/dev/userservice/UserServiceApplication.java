@@ -1,4 +1,4 @@
-package kamil.dev.tasks_auth;
+package kamil.dev.userservice;
 
 import org.springframework.boot.SpringApplication;
 import org.springframework.boot.autoconfigure.SpringBootApplication;
@@ -8,10 +8,10 @@ import kamil.dev.common.http.GlobalExceptionHandler;
 
 @SpringBootApplication
 @Import(GlobalExceptionHandler.class)
-public class AuthServiceApplication {
+public class UserServiceApplication {
 
     public static void main(String[] args) {
-        SpringApplication.run(AuthServiceApplication.class, args);
+        SpringApplication.run(UserServiceApplication.class, args);
     }
 
 }

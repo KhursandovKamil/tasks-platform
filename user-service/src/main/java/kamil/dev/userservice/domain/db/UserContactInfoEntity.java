@@ -1,4 +1,4 @@
-package kamil.dev.tasks_auth.domain.db;
+package kamil.dev.userservice.domain.db;
 
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;

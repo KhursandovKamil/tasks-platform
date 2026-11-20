@@ -99,7 +99,7 @@
         <module>common</module>
         <module>api-gateway</module>
         <module>task-service</module>
-        <module>auth-service</module>
+        <module>user-service</module>
         <module>notification-service</module>
       </modules>
     </profile>
@@ -145,12 +145,12 @@
       </build>
     </profile>
 
-    <!-- mvn -P auth-service -->
+    <!-- mvn -P user-service -->
     <profile>
-      <id>auth-service</id>
+      <id>user-service</id>
       <modules>
         <module>common</module>
-        <module>auth-service</module>
+        <module>user-service</module>
       </modules>
       <build>
         <defaultGoal>clean spring-boot:run</defaultGoal>

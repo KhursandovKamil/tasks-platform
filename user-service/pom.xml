@@ -8,9 +8,9 @@
     <version>${revision}</version>
   </parent>
 
-	<artifactId>auth-service</artifactId>
-  <name>auth-service</name>
-  <version>auth-service-0.0.1</version>
+	<artifactId>user-service</artifactId>
+  <name>user-service</name>
+  <version>user-service-0.0.1</version>
 
   <properties>
     <!-- override the root skip flag -->

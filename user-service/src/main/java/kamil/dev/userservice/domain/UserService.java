@@ -1,4 +1,4 @@
-package kamil.dev.tasks_auth.domain;
+package kamil.dev.userservice.domain;
 
 import java.time.LocalDateTime;
 import java.util.List;
@@ -10,10 +10,10 @@ import kamil.dev.common.http.user.UserCreateDTO;
 import kamil.dev.common.http.user.UserDTO;
 import kamil.dev.common.http.user.UserUpdateDTO;
 import kamil.dev.common.http.user.UserWithContactInfoDTO;
-import kamil.dev.tasks_auth.domain.db.UserContactInfoEntity;
-import kamil.dev.tasks_auth.domain.db.UserEntity;
-import kamil.dev.tasks_auth.domain.db.UserEntityMapper;
-import kamil.dev.tasks_auth.domain.db.UserRepository;
+import kamil.dev.userservice.domain.db.UserContactInfoEntity;
+import kamil.dev.userservice.domain.db.UserEntity;
+import kamil.dev.userservice.domain.db.UserEntityMapper;
+import kamil.dev.userservice.domain.db.UserRepository;
 import lombok.AllArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 

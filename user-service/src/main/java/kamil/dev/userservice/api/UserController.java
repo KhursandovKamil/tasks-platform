@@ -1,4 +1,4 @@
-package kamil.dev.tasks_auth.api;
+package kamil.dev.userservice.api;
 
 import java.util.List;
 
@@ -17,8 +17,8 @@ import kamil.dev.common.http.user.UserCreateDTO;
 import kamil.dev.common.http.user.UserDTO;
 import kamil.dev.common.http.user.UserUpdateDTO;
 import kamil.dev.common.http.user.UserWithContactInfoDTO;
-import kamil.dev.tasks_auth.domain.UserService;
-import kamil.dev.tasks_auth.api.UserDeleteDTO;
+import kamil.dev.userservice.domain.UserService;
+import kamil.dev.userservice.api.UserDeleteDTO;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 

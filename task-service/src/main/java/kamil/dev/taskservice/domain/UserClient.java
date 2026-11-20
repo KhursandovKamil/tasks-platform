@@ -12,7 +12,7 @@ import kamil.dev.common.http.user.UserDTO;
 import lombok.extern.slf4j.Slf4j;
 
 /**
- * UserClient - contacts auth-service (user service) via REST API
+ * UserClient - contacts user-service via REST API
  * to resolve task assignees.
  */
 @Slf4j

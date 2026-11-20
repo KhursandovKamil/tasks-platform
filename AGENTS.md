@@ -1,20 +1,20 @@
 # tasks-platform
 
-Multi-module Spring Boot platform (Maven, Java 27). The root `pom.xml` aggregates all modules; runnable profiles are `api-gateway`, `task-service`, `auth-service`, `notification-service` (each builds `common` + the service and starts it with `spring-boot:run`).
+Multi-module Spring Boot platform (Maven, Java 27). The root `pom.xml` aggregates all modules; runnable profiles are `api-gateway`, `task-service`, `user-service`, `notification-service` (each builds `common` + the service and starts it with `spring-boot:run`).
 
 ## Services and purposes
 
 | Module | Package root | Port | Purpose |
 |--------|--------------|------|---------|
 | `common` | `kamil.dev.common` | — | Shared library: `BaseEntity` (`id`, `inserted_on`, `updated_on`), HTTP DTOs, `ErrorResponse`, `GlobalExceptionHandler`. Dependency of every service. |
-| `api-gateway` | `kamil.dev.api_gateway` | 8080 | Entry point. Spring Cloud Gateway routes: `/auth/**` -> auth-service (8081), `/tasks/**` -> task-service (8082), `/notifications/**` -> notification-service (8083). CORS for `http://localhost:3000`. |
+| `api-gateway` | `kamil.dev.api_gateway` | 8080 | Entry point. Spring Cloud Gateway routes: `/users/**` -> user-service (8081), `/tasks/**` -> task-service (8082), `/notifications/**` -> notification-service (8083). CORS for `http://localhost:3000`. |
 | `task-service` | `kamil.dev.taskservice` | 8082 | Task CRUD against the `tasks` table (DB `tasks_db`). Exposes `POST/GET/PUT/DELETE /tasks`. |
-| `auth-service` | `kamil.dev.tasks_auth` | 8081 | User CRUD against the `users` table (DB `users_db`). Exposes `POST/GET/PUT/DELETE /users`. |
+| `user-service` | `kamil.dev.userservice` | 8081 | User CRUD against the `users` table (DB `users_db`). Exposes `POST/GET/PUT/DELETE /users`. |
 | `notification-service` | `kamil.dev.tasks_notifications` | 8083 | Notifications placeholder. |
 
 Common build commands (from repo root):
-- `mvn install -pl common,auth-service -DskipTests` — compile/install common + auth-service
-- `mvn -P auth-service` — build common + auth-service and start auth-service
+- `mvn install -pl common,user-service -DskipTests` — compile/install common + user-service
+- `mvn -P user-service` — build common + user-service and start user-service
 - `mvn -P task-service` — same for task-service
 
 ## Layering and naming conventions (follow these when adding features)

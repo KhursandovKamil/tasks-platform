@@ -1,4 +1,4 @@
-package kamil.dev.tasks_auth.api;
+package kamil.dev.userservice.api;
 
 /**
  * UserDeleteDTO
