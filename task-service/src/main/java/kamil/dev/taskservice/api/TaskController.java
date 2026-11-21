@@ -1,7 +1,9 @@
 package kamil.dev.taskservice.api;
 
+import java.time.LocalDateTime;
 import java.util.List;
 
+import org.springframework.format.annotation.DateTimeFormat;
 import org.springframework.web.bind.annotation.DeleteMapping;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
@@ -9,9 +11,11 @@ import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.PutMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
 
 import jakarta.validation.Valid;
+import jakarta.validation.constraints.Positive;
 import kamil.dev.common.http.task.TaskCreateDTO;
 import kamil.dev.common.http.task.TaskDTO;
 import kamil.dev.common.http.task.TaskUpdateDTO;
@@ -48,10 +52,20 @@ public class TaskController {
     }
 
     @GetMapping
-    public List<TaskDTO> findTasks() {
-        log.info("findTasks");
+    public List<TaskDTO> findTasks(
+            @RequestParam(name = "assigneeId", required = false) @Positive Long assigneeId,
+            @RequestParam(name = "filterByAssignee", required = false) Boolean filterByAssignee,
+            @RequestParam(name = "startDate", required = false) @DateTimeFormat(iso = DateTimeFormat.ISO.DATE_TIME) LocalDateTime startDate,
+            @RequestParam(name = "endDate", required = false) @DateTimeFormat(iso = DateTimeFormat.ISO.DATE_TIME) LocalDateTime endDate,
+            @RequestParam(name = "completed", required = false) Boolean completed,
+            @RequestParam(name = "match", required = false) String match) {
+        log.info("findTasks", assigneeId, filterByAssignee, startDate, endDate, completed, match);
 
-        var tasks = this.service.findTasks();
+        if (startDate != null && endDate != null && endDate.isBefore(startDate)) {
+            throw new IllegalArgumentException("endDate must be greater than or equal to startDate");
+        }
+
+        var tasks = this.service.findTasks(assigneeId, filterByAssignee, startDate, endDate, completed, match);
 
         return tasks;
     }

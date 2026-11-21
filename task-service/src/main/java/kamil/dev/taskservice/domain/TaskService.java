@@ -3,7 +3,6 @@ package kamil.dev.taskservice.domain;
 import java.time.LocalDateTime;
 import java.util.List;
 import java.util.Map;
-import java.util.stream.Collectors;
 import java.util.stream.IntStream;
 
 import org.springframework.stereotype.Service;
@@ -74,10 +73,27 @@ public class TaskService {
         return this.attachAssignee(savedEntity, task);
     }
 
-    public List<TaskDTO> findTasks() {
-        log.info("findTasks");
+    public List<TaskDTO> findTasks(
+            Long assigneeId,
+            Boolean filterByAssignee,
+            LocalDateTime startDate,
+            LocalDateTime endDate,
+            Boolean completed,
+            String match) {
+        log.info("findTasks", assigneeId, filterByAssignee, startDate, endDate, completed, match);
 
-        var entities = this.repository.findAll();
+        // assigneeId is only considered when filterByAssignee is explicitly true;
+        // absent/false filterByAssignee means ignore assigneeId entirely.
+        boolean applyAssigneeFilter = Boolean.TRUE.equals(filterByAssignee);
+
+        // blank match means "no filter"
+        if (match != null && match.isBlank()) {
+            match = null;
+        }
+
+        var entities = this.repository.findTasks(
+                assigneeId, applyAssigneeFilter, startDate, endDate, completed, match);
+
         var tasks = this.mapper.toDTOs(entities);
 
         var userIds = entities.stream()

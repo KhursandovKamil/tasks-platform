@@ -82,6 +82,8 @@ Build config required (copy from `task-service/pom.xml`): `mapstruct` dependency
 - `@RestController @RequestMapping("/xxx") @RequiredArgsConstructor @Slf4j`.
 - Endpoints: `POST /`, `GET /{id}`, `GET /`, `PUT /{id}`, `DELETE /{id}`.
 - Request bodies use `@RequestBody @Valid <XxxCreateDTO|XxxUpdateDTO>`; responses return the DTO records; delete returns `new XxxDeleteDTO(id)`.
+- Query parameters use `@RequestParam` with Jakarta validation annotations (`@Positive`, `@NotNull`, etc.) as much as possible.
+- `GlobalExceptionHandler` (from `common`) handles `ConstraintViolationException` and `MethodArgumentTypeMismatchException`, returning HTTP 400 with descriptive messages.
 
 ### 6. DTOs (`common/src/main/java/kamil/dev/common.http.<entity>`)
 
@@ -94,7 +96,19 @@ Java records:
 
 ### 7. Service application class
 
-Annotate the `@SpringBootApplication` class with `@Import(GlobalExceptionHandler.class)` and configure `application.yaml`:
+Annotate the `@SpringBootApplication` class with `@Import(GlobalExceptionHandler.class)` and `@Import(QueryParamConverters.class)` and configure `application.yaml`:
+
+```java
+@SpringBootApplication
+@Import({GlobalExceptionHandler.class, UserClient.class, QueryParamConverters.class})
+public class XxxServiceApplication {
+    public static void main(String[] args) {
+        SpringApplication.run(XxxServiceApplication.class, args);
+    }
+}
+```
+
+`QueryParamConverters` (in `common`) provides reusable `Converter<String, Long>` beans — e.g. converting query param `"null"` to Java `null` for optional `Long` params like `assigneeId`. Import it in every service application class.
 
 ```yaml
 spring:

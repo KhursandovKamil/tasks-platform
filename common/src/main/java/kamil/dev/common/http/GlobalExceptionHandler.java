@@ -7,7 +7,10 @@ import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.MethodArgumentNotValidException;
 import org.springframework.web.bind.annotation.ControllerAdvice;
 import org.springframework.web.bind.annotation.ExceptionHandler;
+import org.springframework.web.method.annotation.MethodArgumentTypeMismatchException;
 import org.springframework.web.server.ResponseStatusException;
+
+import jakarta.validation.ConstraintViolationException;
 
 import jakarta.persistence.EntityNotFoundException;
 import lombok.extern.slf4j.Slf4j;
@@ -61,15 +64,39 @@ public class GlobalExceptionHandler {
                 .body(this.buildErrorResponse(message));
     }
 
+    @ExceptionHandler(MethodArgumentTypeMismatchException.class)
+    public ResponseEntity<ErrorResponse> handleTypeMismatch(MethodArgumentTypeMismatchException e) {
+        String message = "Invalid parameter value for '" + e.getName() + "': " + e.getValue();
+
+        log.warn("Type mismatch error: {}", message);
+
+        return ResponseEntity
+                .status(HttpStatus.BAD_REQUEST)
+                .body(this.buildErrorResponse(message));
+    }
+
+    @ExceptionHandler(ConstraintViolationException.class)
+    public ResponseEntity<ErrorResponse> handleConstraintViolation(ConstraintViolationException e) {
+        String message = e.getConstraintViolations().stream()
+                .map(cv -> cv.getPropertyPath() + " " + cv.getMessage())
+                .collect(java.util.stream.Collectors.joining("; "));
+
+        log.warn("Constraint violation error: {}", message);
+
+        return ResponseEntity
+                .status(HttpStatus.BAD_REQUEST)
+                .body(this.buildErrorResponse(message));
+    }
+
     @ExceptionHandler(exception = {
             IllegalArgumentException.class,
             IllegalStateException.class,
     })
     public ResponseEntity<ErrorResponse> handleIllegalArgumentException(RuntimeException e) {
-        log.error("Bad request error", e);
+        log.warn("Bad request error: {}", e.getMessage());
 
         return ResponseEntity
                 .status(HttpStatus.BAD_REQUEST)
-                .body(this.buildErrorResponse("Bad request error"));
+                .body(this.buildErrorResponse(e.getMessage() != null ? e.getMessage() : "Bad request error"));
     }
 }
