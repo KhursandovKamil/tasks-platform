@@ -7,6 +7,7 @@ import jakarta.persistence.FetchType;
 import jakarta.persistence.JoinColumn;
 import jakarta.persistence.OneToOne;
 import jakarta.persistence.Table;
+import jakarta.persistence.Transient;
 
 import kamil.dev.common.db.BaseEntity;
 import lombok.AllArgsConstructor;
@@ -36,8 +37,20 @@ public class UserEntity extends BaseEntity {
     @Column(name = "image_url", nullable = true, updatable = true, length = 300)
     private String imageUrl;
 
+    @Column(name = "parent_id", nullable = true, updatable = true)
+    private Long parentId;
+
     @OneToOne(fetch = FetchType.LAZY, cascade = CascadeType.ALL, orphanRemoval = true)
     @JoinColumn(name = "contact_info_id", nullable = true)
     private UserContactInfoEntity contactInfo;
+
+    /**
+     * True when this user is an account itself (parent_id is null).
+     * Otherwise the user belongs to the account referenced by parent_id.
+     */
+    @Transient
+    public boolean isAccount() {
+        return parentId == null;
+    }
 
 }

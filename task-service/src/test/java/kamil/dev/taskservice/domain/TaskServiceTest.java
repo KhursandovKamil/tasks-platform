@@ -46,7 +46,7 @@ class TaskServiceTest {
         var entity = new TaskEntity();
         entity.setId(1L);
         entity.setName("Task 1");
-        var dto = new TaskDTO(1L, "Task 1", null, null, null, null, null, null, null);
+        var dto = TaskDTO.builder().id(1L).name("Task 1").build();
 
         when(repository.findTasks(null, false, null, null, null, null))
                 .thenReturn(List.of(entity));
@@ -66,7 +66,7 @@ class TaskServiceTest {
         var entity = new TaskEntity();
         entity.setId(1L);
         entity.setAssigneeId(42L);
-        var dto = new TaskDTO(1L, "Task 1", null, null, null, null, null, null, null);
+        var dto = TaskDTO.builder().id(1L).name("Task 1").build();
 
         when(repository.findTasks(42L, true, null, null, null, null))
                 .thenReturn(List.of(entity));
@@ -86,7 +86,7 @@ class TaskServiceTest {
         var entity = new TaskEntity();
         entity.setId(1L);
         entity.setAssigneeId(null);
-        var dto = new TaskDTO(1L, "Task 1", null, null, null, null, null, null, null);
+        var dto = TaskDTO.builder().id(1L).name("Task 1").build();
 
         when(repository.findTasks(null, true, null, null, null, null))
                 .thenReturn(List.of(entity));
@@ -105,7 +105,7 @@ class TaskServiceTest {
         var entity = new TaskEntity();
         entity.setId(1L);
         entity.setAssigneeId(42L);
-        var dto = new TaskDTO(1L, "Task 1", null, null, null, null, null, null, null);
+        var dto = TaskDTO.builder().id(1L).name("Task 1").build();
 
         // Service passes assigneeId (42L) even when filterByAssignee=false;
         // SQL query ignores it when filterByAssignee is FALSE.
@@ -125,7 +125,7 @@ class TaskServiceTest {
         var entity = new TaskEntity();
         entity.setId(1L);
         entity.setAssigneeId(42L);
-        var dto = new TaskDTO(1L, "Task 1", null, null, null, null, null, null, null);
+        var dto = TaskDTO.builder().id(1L).name("Task 1").build();
 
         // filterByAssignee=null -> applyAssigneeFilter=false, but assigneeId still passed to SQL
         when(repository.findTasks(42L, false, null, null, null, null))
@@ -143,7 +143,7 @@ class TaskServiceTest {
     void findTasks_startDateOnly_returnsTasksAfterStartDate() {
         var entity = new TaskEntity();
         entity.setId(1L);
-        var dto = new TaskDTO(1L, "Task 1", null, null, null, null, null, null, null);
+        var dto = TaskDTO.builder().id(1L).name("Task 1").build();
         var startDate = LocalDateTime.parse("2026-11-21T12:00:00");
 
         when(repository.findTasks(null, false, startDate, null, null, null))
@@ -160,7 +160,7 @@ class TaskServiceTest {
     void findTasks_endDateOnly_returnsTasksBeforeEndDate() {
         var entity = new TaskEntity();
         entity.setId(1L);
-        var dto = new TaskDTO(1L, "Task 1", null, null, null, null, null, null, null);
+        var dto = TaskDTO.builder().id(1L).name("Task 1").build();
         var endDate = LocalDateTime.parse("2026-11-21T13:00:00");
 
         when(repository.findTasks(null, false, null, endDate, null, null))
@@ -177,7 +177,7 @@ class TaskServiceTest {
     void findTasks_dateRange_returnsTasksInRange() {
         var entity = new TaskEntity();
         entity.setId(1L);
-        var dto = new TaskDTO(1L, "Task 1", null, null, null, null, null, null, null);
+        var dto = TaskDTO.builder().id(1L).name("Task 1").build();
         var startDate = LocalDateTime.parse("2026-11-21T12:00:00");
         var endDate = LocalDateTime.parse("2026-11-21T13:00:00");
 
@@ -196,7 +196,7 @@ class TaskServiceTest {
         var entity = new TaskEntity();
         entity.setId(1L);
         entity.setCompleted(true);
-        var dto = new TaskDTO(1L, "Task 1", null, null, null, true, null, null, null);
+        var dto = TaskDTO.builder().id(1L).name("Task 1").completed(true).build();
 
         when(repository.findTasks(null, false, null, null, true, null))
                 .thenReturn(List.of(entity));
@@ -214,7 +214,7 @@ class TaskServiceTest {
     void findTasks_withMatch_returnsTasksContainingMatch() {
         var entity = new TaskEntity();
         entity.setId(1L);
-        var dto = new TaskDTO(1L, "Urgent Task", null, null, null, null, null, null, null);
+        var dto = TaskDTO.builder().id(1L).name("Urgent Task").build();
 
         when(repository.findTasks(null, false, null, null, null, "urgent"))
                 .thenReturn(List.of(entity));
@@ -232,7 +232,7 @@ class TaskServiceTest {
     void findTasks_blankMatch_isTreatedAsNoFilter() {
         var entity = new TaskEntity();
         entity.setId(1L);
-        var dto = new TaskDTO(1L, "Task 1", null, null, null, null, null, null, null);
+        var dto = TaskDTO.builder().id(1L).name("Task 1").build();
 
         when(repository.findTasks(null, false, null, null, null, null))
                 .thenReturn(List.of(entity));
@@ -253,8 +253,8 @@ class TaskServiceTest {
         var entity2 = new TaskEntity();
         entity2.setId(2L);
         entity2.setAssigneeId(null);
-        var dto1 = new TaskDTO(1L, "Task 1", null, null, null, null, null, null, null);
-        var dto2 = new TaskDTO(2L, "Task 2", null, null, null, null, null, null, null);
+        var dto1 = TaskDTO.builder().id(1L).name("Task 1").build();
+        var dto2 = TaskDTO.builder().id(2L).name("Task 2").build();
 
         when(repository.findTasks(null, true, null, null, null, null))
                 .thenReturn(List.of(entity1, entity2));
@@ -272,8 +272,13 @@ class TaskServiceTest {
         var entity = new TaskEntity();
         entity.setId(1L);
         entity.setAssigneeId(42L);
-        var userDto = new UserDTO(42L, "John", "Doe", null, null, null);
-        var dto = new TaskDTO(1L, "Task 1", null, null, null, null, null, null, userDto);
+        var userDto = UserDTO.builder()
+                .id(42L)
+                .firstName("John")
+                .lastName("Doe")
+                .isAccount(false)
+                .build();
+        var dto = TaskDTO.builder().id(1L).name("Task 1").assignee(userDto).build();
 
         when(repository.findTasks(42L, true, null, null, null, null))
                 .thenReturn(List.of(entity));
@@ -291,7 +296,7 @@ class TaskServiceTest {
         var entity = new TaskEntity();
         entity.setId(1L);
         entity.setAssigneeId(null);
-        var dto = new TaskDTO(1L, "Task 1", null, null, null, null, null, null, null);
+        var dto = TaskDTO.builder().id(1L).name("Task 1").build();
 
         when(repository.findTasks(null, false, null, null, null, null))
                 .thenReturn(List.of(entity));

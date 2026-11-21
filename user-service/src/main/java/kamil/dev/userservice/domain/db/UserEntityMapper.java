@@ -19,6 +19,7 @@ public interface UserEntityMapper {
 
     UserEntity toEntity(UserCreateDTO userDTO);
 
+    @Mapping(target = "isAccount", expression = "java(user.getParentId() == null)")
     UserDTO toDTO(UserEntity user);
 
     @Mapping(source = "contactInfo.email", target = "email")

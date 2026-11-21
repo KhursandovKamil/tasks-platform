@@ -15,5 +15,6 @@ public record UserCreateDTO(
         String phone,
         String address,
         String countryCode,
-        String city) {
+        String city,
+        Long parentId) {
 }
