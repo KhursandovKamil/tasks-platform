@@ -14,6 +14,7 @@ public record UserDTO(
         String lastName,
         String imageUrl,
         boolean isAccount,
+        Long parentId,
         LocalDateTime insertedOn,
         LocalDateTime updatedOn) {
 }

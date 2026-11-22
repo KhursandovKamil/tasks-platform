@@ -111,6 +111,9 @@ public class XxxServiceApplication {
 `QueryParamConverters` (in `common`) provides reusable `Converter<String, Long>` beans — e.g. converting query param `"null"` to Java `null` for optional `Long` params like `assigneeId`. Import it in every service application class.
 
 ```yaml
+server:
+  port: <port>
+
 spring:
   datasource:
     driver-class-name: org.postgresql.Driver
@@ -121,6 +124,8 @@ spring:
     hibernate:
       ddl-auto: update
     show-sql: true
-server:
-  port: <port>
 ```
+
+### 8. Agents config files
+Include AGENTS.md with the basic info about the service.
+CLAUDE.md should only contain @AGENTS.md reference.

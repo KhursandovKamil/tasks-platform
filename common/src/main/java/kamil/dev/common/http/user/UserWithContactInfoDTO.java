@@ -15,6 +15,7 @@ public record UserWithContactInfoDTO(
         String address,
         String countryCode,
         String city,
+        Long parentId,
         LocalDateTime insertedOn,
         LocalDateTime updatedOn) {
 }
