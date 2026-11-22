@@ -58,11 +58,12 @@ class UserServiceTest {
         member2.setParentId(1L);
 
         when(repository.loadUserWithContactInfo(1L)).thenReturn(Optional.of(account));
-        when(repository.findByParentId(1L)).thenReturn(List.of(member1, member2));
+        when(repository.findContactInfoIdsByParentId(1L)).thenReturn(List.of(10L, 20L));
 
         service.deleteUser(1L);
 
-        verify(repository).deleteAll(List.of(member1, member2));
+        verify(repository).deleteChildrenByParentId(1L);
+        verify(repository).deleteContactInfosByIds(List.of(10L, 20L));
         verify(repository).delete(account);
     }
 

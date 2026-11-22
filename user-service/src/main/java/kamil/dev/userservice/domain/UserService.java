@@ -133,8 +133,11 @@ public class UserService {
 
         // when deleting an account, also remove all users that belong to that account
         if (entity.getParentId() == null) {
-            var members = this.repository.findByParentId(userId);
-            this.repository.deleteAll(members);
+            var contactInfoIds = this.repository.findContactInfoIdsByParentId(userId);
+            this.repository.deleteChildrenByParentId(userId);
+            if (!contactInfoIds.isEmpty()) {
+                this.repository.deleteContactInfosByIds(contactInfoIds);
+            }
         }
 
         this.repository.delete(entity);
