@@ -6,6 +6,7 @@ import java.util.Map;
 import java.util.stream.IntStream;
 
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 
 import jakarta.persistence.EntityNotFoundException;
 import kamil.dev.common.api.UserClient;
@@ -30,6 +31,7 @@ public class TaskService {
     private final TaskEntityMapper mapper;
     private final UserClient userClient;
 
+    @Transactional
     public TaskDTO createTask(TaskCreateDTO request) {
         log.info("createTask", request);
 
@@ -55,6 +57,7 @@ public class TaskService {
         return this.attachAssignee(entity, task);
     }
 
+    @Transactional
     public TaskDTO assignUser(Long taskId, Long userId) {
         log.info("assignUser", taskId, userId);
 
@@ -108,6 +111,7 @@ public class TaskService {
                 .toList();
     }
 
+    @Transactional
     public TaskDTO updateTask(TaskUpdateDTO request) {
         log.info("updateTask", request);
 
@@ -131,6 +135,7 @@ public class TaskService {
         return this.attachAssignee(savedEntity, task);
     }
 
+    @Transactional
     public void deleteTask(Long taskId) {
         log.info("deleteTask", taskId);
 
@@ -139,6 +144,7 @@ public class TaskService {
         this.repository.deleteById(taskId);
     }
 
+    @Transactional
     public TaskDTO setAsCompleted(Long taskId) {
         log.info("setAsCompleted", taskId);
 

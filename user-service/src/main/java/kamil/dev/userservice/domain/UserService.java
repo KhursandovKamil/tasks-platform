@@ -4,6 +4,7 @@ import java.time.LocalDateTime;
 import java.util.List;
 
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 
 import jakarta.persistence.EntityNotFoundException;
 import kamil.dev.common.http.user.UserCreateDTO;
@@ -27,6 +28,7 @@ public class UserService {
     private final UserRepository repository;
     private final UserEntityMapper mapper;
 
+    @Transactional
     public UserWithContactInfoDTO createUser(UserCreateDTO request) {
         log.info("createUser", request);
 
@@ -88,6 +90,7 @@ public class UserService {
         return users;
     }
 
+    @Transactional
     public UserWithContactInfoDTO updateUser(UserUpdateDTO request) {
         log.info("updateUser", request);
 
@@ -122,10 +125,17 @@ public class UserService {
         return user;
     }
 
+    @Transactional
     public void deleteUser(Long userId) {
         log.info("deleteUser", userId);
 
         var entity = this.findEntityById(userId);
+
+        // when deleting an account, also remove all users that belong to that account
+        if (entity.getParentId() == null) {
+            var members = this.repository.findByParentId(userId);
+            this.repository.deleteAll(members);
+        }
 
         this.repository.delete(entity);
     }
