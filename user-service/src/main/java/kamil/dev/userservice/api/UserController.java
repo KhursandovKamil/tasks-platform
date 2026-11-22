@@ -18,7 +18,6 @@ import kamil.dev.common.http.user.UserDTO;
 import kamil.dev.common.http.user.UserUpdateDTO;
 import kamil.dev.common.http.user.UserWithContactInfoDTO;
 import kamil.dev.userservice.domain.UserService;
-import kamil.dev.userservice.api.UserDeleteDTO;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 

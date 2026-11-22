@@ -32,17 +32,20 @@ public class UserService {
 
         var user = this.mapper.toEntity(request);
 
+        var now = LocalDateTime.now();
+
         var contactInfo = UserContactInfoEntity.builder()
                 .email(request.email())
                 .phone(request.phone())
                 .address(request.address())
                 .countryCode(request.countryCode())
                 .city(request.city())
+                .insertedOn(now)
+                .updatedOn(now)
                 .build();
+
         contactInfo.setUser(user);
         user.setContactInfo(contactInfo);
-
-        var now = LocalDateTime.now();
 
         user.setInsertedOn(now);
         user.setUpdatedOn(now);
@@ -95,18 +98,23 @@ public class UserService {
         entity.setImageUrl(request.imageUrl());
 
         var contactInfo = entity.getContactInfo();
+
+        var now = LocalDateTime.now();
+
         if (contactInfo == null) {
             contactInfo = new UserContactInfoEntity();
             contactInfo.setUser(entity);
             entity.setContactInfo(contactInfo);
         }
+
         contactInfo.setEmail(request.email());
         contactInfo.setPhone(request.phone());
         contactInfo.setAddress(request.address());
         contactInfo.setCountryCode(request.countryCode());
         contactInfo.setCity(request.city());
+        contactInfo.setUpdatedOn(now);
 
-        entity.setUpdatedOn(LocalDateTime.now());
+        entity.setUpdatedOn(now);
 
         var savedEntity = this.repository.save(entity);
         var user = this.mapper.toWithContactInfoDTO(savedEntity);
