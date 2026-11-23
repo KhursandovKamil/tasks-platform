@@ -18,17 +18,17 @@ spring:
                 allowCredentials: true
 
           routes:
-            - id: userservice
+            - id: user
               uri: http://localhost:8081
               predicates:
                 - Path=/users/**
 
-            - id: taskservice
+            - id: task
               uri: http://localhost:8082
               predicates:
                 - Path=/tasks/**
 
-            - id: notificationservice
+            - id: notification
               uri: http://localhost:8083
               predicates:
                 - Path=/notifications/**

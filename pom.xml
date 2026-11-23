@@ -98,9 +98,9 @@
       <modules>
         <module>common</module>
         <module>apigateway</module>
-        <module>taskservice</module>
-        <module>userservice</module>
-        <module>notificationservice</module>
+        <module>services/task</module>
+        <module>services/user</module>
+        <module>services/notification</module>
       </modules>
     </profile>
 
@@ -133,36 +133,36 @@
       </build>
     </profile>
 
-    <!-- mvn -P taskservice -->
+    <!-- mvn -P services/task -->
     <profile>
-      <id>taskservice</id>
+      <id>services/task</id>
       <modules>
         <module>common</module>
-        <module>taskservice</module>
+        <module>services/task</module>
       </modules>
       <build>
         <defaultGoal>clean spring-boot:run</defaultGoal>
       </build>
     </profile>
 
-    <!-- mvn -P userservice -->
+    <!-- mvn -P services/user -->
     <profile>
-      <id>userservice</id>
+      <id>services/user</id>
       <modules>
         <module>common</module>
-        <module>userservice</module>
+        <module>services/user</module>
       </modules>
       <build>
         <defaultGoal>clean spring-boot:run</defaultGoal>
       </build>
     </profile>
 
-    <!-- mvn -P notificationservice -->
+    <!-- mvn -P services/notification -->
     <profile>
-      <id>notificationservice</id>
+      <id>services/notification</id>
       <modules>
         <module>common</module>
-        <module>notificationservice</module>
+        <module>services/notification</module>
       </modules>
       <build>
         <defaultGoal>clean spring-boot:run</defaultGoal>
