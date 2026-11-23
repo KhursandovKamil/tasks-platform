@@ -17,7 +17,7 @@ import kamil.dev.common.http.user.UserDTO;
 import lombok.extern.slf4j.Slf4j;
 
 /**
- * UserClient - contacts user-service via REST API
+ * UserClient - contacts userservice via REST API
  * to resolve task assignees.
  */
 @Slf4j
@@ -44,7 +44,7 @@ public class UserClient {
                     .body(UserDTO.class);
 
             if (user == null) {
-                log.info("User not found by user-service: {}", userId);
+                log.info("User not found by userservice: {}", userId);
                 return Optional.empty();
             }
 

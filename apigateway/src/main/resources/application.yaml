@@ -1,0 +1,34 @@
+server:
+  port: 8080
+
+spring:
+  application:
+    name: apigateway
+
+  cloud:
+    gateway:
+      server:
+        webflux:
+          globalcors:
+            cors-configurations:
+              '[/**]':
+                allowedOrigins: "http://localhost:3000"
+                allowedMethods: [GET, POST, PUT, PATCH, DELETE, OPTIONS]
+                allowedHeaders: "*"
+                allowCredentials: true
+
+          routes:
+            - id: userservice
+              uri: http://localhost:8081
+              predicates:
+                - Path=/users/**
+
+            - id: taskservice
+              uri: http://localhost:8082
+              predicates:
+                - Path=/tasks/**
+
+            - id: notificationservice
+              uri: http://localhost:8083
+              predicates:
+                - Path=/notifications/**

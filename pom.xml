@@ -97,10 +97,10 @@
       </activation>
       <modules>
         <module>common</module>
-        <module>api-gateway</module>
-        <module>task-service</module>
-        <module>user-service</module>
-        <module>notification-service</module>
+        <module>apigateway</module>
+        <module>taskservice</module>
+        <module>userservice</module>
+        <module>notificationservice</module>
       </modules>
     </profile>
 
@@ -122,47 +122,47 @@
              OrderEntityMapperImpl out of sync and broke bean wiring).
          Only modules with spring-boot.run.skip=false actually start. -->
 
-    <!-- mvn -P api-gateway -->
+    <!-- mvn -P apigateway -->
     <profile>
-      <id>api-gateway</id>
+      <id>apigateway</id>
       <modules>
-        <module>api-gateway</module>
+        <module>apigateway</module>
       </modules>
       <build>
         <defaultGoal>clean spring-boot:run</defaultGoal>
       </build>
     </profile>
 
-    <!-- mvn -P task-service -->
+    <!-- mvn -P taskservice -->
     <profile>
-      <id>task-service</id>
+      <id>taskservice</id>
       <modules>
         <module>common</module>
-        <module>task-service</module>
+        <module>taskservice</module>
       </modules>
       <build>
         <defaultGoal>clean spring-boot:run</defaultGoal>
       </build>
     </profile>
 
-    <!-- mvn -P user-service -->
+    <!-- mvn -P userservice -->
     <profile>
-      <id>user-service</id>
+      <id>userservice</id>
       <modules>
         <module>common</module>
-        <module>user-service</module>
+        <module>userservice</module>
       </modules>
       <build>
         <defaultGoal>clean spring-boot:run</defaultGoal>
       </build>
     </profile>
 
-    <!-- mvn -P notification-service -->
+    <!-- mvn -P notificationservice -->
     <profile>
-      <id>notification-service</id>
+      <id>notificationservice</id>
       <modules>
         <module>common</module>
-        <module>notification-service</module>
+        <module>notificationservice</module>
       </modules>
       <build>
         <defaultGoal>clean spring-boot:run</defaultGoal>

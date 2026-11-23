@@ -1,21 +1,23 @@
 # tasks-platform
 
-Multi-module Spring Boot platform (Maven, Java 27). The root `pom.xml` aggregates all modules; runnable profiles are `api-gateway`, `task-service`, `user-service`, `notification-service` (each builds `common` + the service and starts it with `spring-boot:run`).
+Multi-module Spring Boot platform (Maven, Java 27). The root `pom.xml` aggregates all modules; runnable profiles are `apigateway`, `taskservice`, `userservice`, `notificationservice` (each builds `common` + the service and starts it with `spring-boot:run`).
 
 ## Services and purposes
 
 | Module | Package root | Port | Purpose |
 |--------|--------------|------|---------|
 | `common` | `kamil.dev.common` | — | Shared library: `BaseEntity` (`id`, `inserted_on`, `updated_on`), HTTP DTOs, `ErrorResponse`, `GlobalExceptionHandler`. Dependency of every service. |
-| `api-gateway` | `kamil.dev.api_gateway` | 8080 | Entry point. Spring Cloud Gateway routes: `/users/**` -> user-service (8081), `/tasks/**` -> task-service (8082), `/notifications/**` -> notification-service (8083). CORS for `http://localhost:3000`. |
-| `task-service` | `kamil.dev.taskservice` | 8082 | Task CRUD against the `tasks` table (DB `tasks_db`). Exposes `POST/GET/PUT/DELETE /tasks`. |
-| `user-service` | `kamil.dev.userservice` | 8081 | User CRUD against the `users` table (DB `users_db`). Exposes `POST/GET/PUT/DELETE /users`. |
-| `notification-service` | `kamil.dev.tasks_notifications` | 8083 | Notifications placeholder. |
+| `apigateway` | `kamil.dev.apigateway` | 8080 | Entry point. Spring Cloud Gateway routes: `/users/**` -> userservice (8081), `/tasks/**` -> taskservice (8082), `/notifications/**` -> notificationservice (8083). CORS for `http://localhost:3000`. |
+| `taskservice` | `kamil.dev.taskservice` | 8082 | Task CRUD against the `tasks` table (DB `tasks_db`). Exposes `POST/GET/PUT/DELETE /tasks`. |
+| `userservice` | `kamil.dev.userservice` | 8081 | User CRUD against the `users` table (DB `users_db`). Exposes `POST/GET/PUT/DELETE /users`. |
+| `notificationservice` | `kamil.dev.notificationservice` | 8083 | Notifications placeholder. |
 
 Common build commands (from repo root):
-- `mvn install -pl common,user-service -DskipTests` — compile/install common + user-service
-- `mvn -P user-service` — build common + user-service and start user-service
-- `mvn -P task-service` — same for task-service
+- `mvn install -pl common,userservice -DskipTests` — compile/install common + userservice
+- `mvn -P apigateway` — build common + apigateway and start apigateway
+- `mvn -P userservice` — same for userservice
+- `mvn -P taskservice` — same for taskservice
+- `mvn -P notificationservice` — same for notificationservice
 
 ## Layering and naming conventions (follow these when adding features)
 
@@ -68,7 +70,7 @@ public interface XxxEntityMapper {
 }
 ```
 
-Build config required (copy from `task-service/pom.xml`): `mapstruct` dependency + `maven-compiler-plugin` with annotation processor paths `lombok`, `lombok-mapstruct-binding`, `mapstruct-processor`, plus `spring-boot-maven-plugin`.
+Build config required (copy from `taskservice/pom.xml`): `mapstruct` dependency + `maven-compiler-plugin` with annotation processor paths `lombok`, `lombok-mapstruct-binding`, `mapstruct-processor`, plus `spring-boot-maven-plugin`.
 
 ### 4. Service (`domain.XxxService`)
 
