@@ -10,7 +10,7 @@
     <relativePath/>
   </parent>
 
-  <groupId>kamil.dev</groupId>
+  <groupId>kamil</groupId>
   <artifactId>tasks-platform</artifactId>
   <version>${revision}</version>
   <packaging>pom</packaging>

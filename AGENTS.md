@@ -6,11 +6,11 @@ Multi-module Spring Boot platform (Maven, Java 27). The root `pom.xml` aggregate
 
 | Module | Package root | Port | Purpose |
 |--------|--------------|------|---------|
-| `common` | `kamil.dev.common` | — | Shared library: `BaseEntity` (`id`, `inserted_on`, `updated_on`), HTTP DTOs, `ErrorResponse`, `GlobalExceptionHandler`. Dependency of every service. |
-| `apigateway` | `kamil.dev.apigateway` | 8080 | Entry point. Spring Cloud Gateway routes: `/users/**` -> userservice (8081), `/tasks/**` -> taskservice (8082), `/notifications/**` -> notificationservice (8083). CORS for `http://localhost:3000`. |
-| `taskservice` | `kamil.dev.taskservice` | 8082 | Task CRUD against the `tasks` table (DB `tasks_db`). Exposes `POST/GET/PUT/DELETE /tasks`. |
-| `userservice` | `kamil.dev.userservice` | 8081 | User CRUD against the `users` table (DB `users_db`). Exposes `POST/GET/PUT/DELETE /users`. |
-| `notificationservice` | `kamil.dev.notificationservice` | 8083 | Notifications placeholder. |
+| `common` | `kamil.common` | — | Shared library: `BaseEntity` (`id`, `inserted_on`, `updated_on`), HTTP DTOs, `ErrorResponse`, `GlobalExceptionHandler`. Dependency of every service. |
+| `apigateway` | `kamil.apigateway` | 8080 | Entry point. Spring Cloud Gateway routes: `/users/**` -> userservice (8081), `/tasks/**` -> taskservice (8082), `/notifications/**` -> notificationservice (8083). CORS for `http://localhost:3000`. |
+| `taskservice` | `kamil.taskservice` | 8082 | Task CRUD against the `tasks` table (DB `tasks_db`). Exposes `POST/GET/PUT/DELETE /tasks`. |
+| `userservice` | `kamil.userservice` | 8081 | User CRUD against the `users` table (DB `users_db`). Exposes `POST/GET/PUT/DELETE /users`. |
+| `notificationservice` | `kamil.notificationservice` | 8083 | Notifications placeholder. |
 
 Common build commands (from repo root):
 - `mvn install -pl common,userservice -DskipTests` — compile/install common + userservice
@@ -21,12 +21,12 @@ Common build commands (from repo root):
 
 ## Layering and naming conventions (follow these when adding features)
 
-Package layout inside a service (`kamil.dev.<servicename>`):
+Package layout inside a service (`kamil.<servicename>`):
 
 - `api` — REST controllers (`XxxController`)
 - `domain` — business services (`XxxService`)
 - `domain.db` — JPA entity, MapStruct mapper, Spring Data repository (`XxxEntity`, `XxxEntityMapper`, `XxxRepository`)
-- DTOs live in `common` under `kamil.dev.common.http.<entity>` (e.g. `kamil.dev.common.http.task`, `kamil.dev.common.http.user`); a delete-response DTO may be kept in the service's `api` package (see `TaskDeleteDTO` / `UserDeleteDTO`)
+- DTOs live in `common` under `kamil.common.http.<entity>` (e.g. `kamil.common.http.task`, `kamil.common.http.user`); a delete-response DTO may be kept in the service's `api` package (see `TaskDeleteDTO` / `UserDeleteDTO`)
 
 ### 1. Entity (`domain.db.XxxEntity`)
 
@@ -87,7 +87,7 @@ Build config required (copy from `taskservice/pom.xml`): `mapstruct` dependency 
 - Query parameters use `@RequestParam` with Jakarta validation annotations (`@Positive`, `@NotNull`, etc.) as much as possible.
 - `GlobalExceptionHandler` (from `common`) handles `ConstraintViolationException` and `MethodArgumentTypeMismatchException`, returning HTTP 400 with descriptive messages.
 
-### 6. DTOs (`common/src/main/java/kamil/dev/common.http.<entity>`)
+### 6. DTOs (`common/src/main/java/kamil/common.http.<entity>`)
 
 Java records:
 

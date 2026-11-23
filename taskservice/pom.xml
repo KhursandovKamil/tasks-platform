@@ -4,7 +4,7 @@
   <modelVersion>4.0.0</modelVersion>
 
   <parent>
-    <groupId>kamil.dev</groupId>
+    <groupId>kamil</groupId>
     <artifactId>tasks-platform</artifactId>
     <version>${revision}</version>
   </parent>
@@ -20,7 +20,7 @@
 
   <dependencies>
     <dependency>
-      <groupId>kamil.dev</groupId>
+      <groupId>kamil</groupId>
       <artifactId>common</artifactId>
       <version>${revision}</version>
     </dependency>
